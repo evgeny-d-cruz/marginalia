@@ -8,8 +8,7 @@ book:
   site-url: https://evgeny-d-cruz.github.io/marginalia
   chapters:
     - index.qmd
-    - contents/page.qmd
-    - part: "AATA by Judson"
+    - part: contents/aata__judson/index.qmd
       chapters:
       - content/aata__judson/ch01.qmd
       - content/aata__judson/ch02.qmd
