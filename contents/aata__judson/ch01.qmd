@@ -1,0 +1,107 @@
+# Chapter 1: Preliminaries {.unnumbered}
+
+## 1.2 Sets and Equivalence Relations
+
+### 1.2.2 Cartesian Products and Mappings
+
+::: {.thm}
+**Theorem 1.2.15**
+Let $f : A \to B$, $g : B \to C$, and $h : C \to D$. Then
+
+1. The composition of mappings is associative; that is, $(h \circ g) \circ f = h \circ (g \circ f)$;
+2. If $f$ and $g$ are both one-to-one, then the mapping $g \circ f$ is one-to-one;
+3. If $f$ and $g$ are both onto, then the mapping $g \circ f$ is onto;
+4. If $f$ and $g$ are bijective, then so is $g \circ f$.
+:::
+
+::: {.proof}
+1. We show that that the functions agree on all inputs $a \in A$. That is, $((h \circ g) \circ f)(a) = (h \circ (g \circ f))(a)$ for all $a \in A$.
+\begin{align*}
+    ((h \circ g) \circ f)(a)
+    &= (h \circ g)(f(a)) \\
+    &= h(g(f(a))) \\
+    &= h((g \circ f)(a)) \\
+    &= (h \circ (g \circ f))(a).
+\end{align*}
+
+2. We show that $(g \circ f)(a_1) = (g \circ f)(a_2)$ implies $a_1 = a_2$.
+Since $g$ and $f$ are both one-to-one,
+\begin{align*}
+    (g \circ f)(a_1)    &= (g \circ f)(a_2) \\
+    g(f(a_1))           &= g(f(a_2)) \\
+    f(a_1)              &= f(a_2) \\
+    a_1                 &= a_2.
+\end{align*}
+
+3. Since $g$ is onto, for all $c \in C$, there exists $b \in B$ such that $g(b) = c$.  
+Since $f$ is onto and $b \in B$, there exists $a \in A$ such that $f(a) = b$.
+Thus, for all $c \in C$, there exists $a \in A$ such that $(g \circ f)(a) = g(f(a)) = c$.
+Hence, $g \circ f$ is also onto.
+
+4. $f$ and $g$ are both one-to-one and onto. Then $g \circ f$ is also one-to-one and onto, or bijective.
+:::
+
+::: {.thm}
+**Theorem 1.2.20**
+A mapping is invertible if and only if it is both one-to-one and onto.
+:::
+
+::: {.proof}
+($\implies$) Suppose $f : A \to B$ is invertible with inverse $g : B \to A$. 
+
+* Recall that $g \circ f = i_A$.  
+Then $f$ is one-to-one since $f(a_1) = f(a_2)$ implies $g(f(a_1)) = g(f(a_2))$, which is equivalent to $a_1 = a_2$.
+* Recall that $f \circ g = i_B$.  
+Then $f$ is onto since $f(g(b)) = b$ implies $a = g(b)$ is a solution to $f(a) = b$ for all $b \in B$.
+
+($\impliedby$) Suppose $f : A \to B$ is one-to-one and onto.
+
+* Since $f$ is onto, for every $b \in B$ there exists *at least one* $a \in A$ such that $f(a) = b$.
+* Let $a, a' \in A$ such that $f(a) = f(a') = b$. Since $f$ is one-to-one, $a = a'$.
+
+Thus, for every $b \in B$, there exists *exactly one* $a \in A$ such that $f(a) = b$.
+
+Now we construct an inverse for $f$. For $b \in B$, define $g(b) = a$, where $a \in A$ is the unique value for which $f(a) = b$. Then $g$ is an inverse of $f$.
+:::
+
+::: {.remark}
+The inverse of a bijective function $f : A \to B$ is unique. Indeed, let $g_1, g_2 : B \to A$ be inverses of $f$. Then
+\begin{align*}
+    (g_1 \circ f) \circ g_2 &= g_1 \circ (f \circ g_2) \\
+    i_A \circ g_2 &= g_1 \circ i_B \\
+    g_2 &= g_1.
+\end{align*}
+:::
+
+## 1.4 Exercises
+
+22. Let $f : A \to B$ and $g : B \to C$ be maps.
+(a) If $f$ and $g$ are both one-to-one functions, show that $g \circ f$ is one-to-one.
+(b) If $g \circ f$ is onto, show that $g$ is onto.
+(c) If $g \circ f$ is one-to-one, show that $f$ is one-to-one.
+(d) If $g \circ f$ is one-to-one and $f$ is onto, show that $g$ is one-to-one.
+(e) If $g \circ f$ is onto and $g$ is one-to-one, show that $f$ is onto.
+
+::: {.proof}
+(a) $g(f(a_1)) = g(f(a_2)) \implies f(a_1) = f(a_2) \implies a_1 = a_2$.
+(b) If $g \circ f$ is onto, then for all $c \in C$, there exists $a \in A$ such that $(g \circ f)(a) = c$.
+    But then $g(f(a)) = c$, meaning $b = f(a)$ is a solution to $g(b) = c$. Hence $g$ is onto.
+(c) Suppose $f(a_1) = f(a_2)$. Then $(g \circ f)(a_1) = (g \circ f)(a_2)$.
+    Since $g \circ f$ is one-to-one, $a_1 = a_2$. Hence $f$ is one-to-one also.
+(d) Suppose $g(b_1) = g(b_2)$.
+    Since $f$ is onto, for $j \in \{1, 2\}$, there exists $a_j \in A$ such that $b_j = f(a_j)$.
+    Then
+    \begin{align*}
+        g(b_1) &= g(b_2) \\
+        g(f(a_1)) &= g(f(a_2)) \\
+        (g \circ f)(a_1) &= (g \circ f)(a_2) \\
+        a_1 &= a_2 \\
+        f(a_1) &= f(a_2) \\
+        b_1 &= b_2.
+    \end{align*}
+    Hence $g$ is one-to-one.
+(e) Let $b \in B$ be arbitrary.
+Since $g \circ f$ is onto $C$ and $g(b) \in C$, there exists $a \in A$ such that $(g \circ f)(a) = g(b)$.
+Since $g$ is one-to-one, $f(a) = b$.
+Because $a$ exists for any $b \in B$, $f$ is onto.
+:::

@@ -1,0 +1,30 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Marginalia"
+  author: "Evgeny D. Cruz"
+  site-url: https://evgeny-d-cruz.github.io/marginalia
+  chapters:
+    - index.qmd
+    - contents/page.qmd
+    - part: "AATA by Judson"
+      chapters:
+      - content/aata__judson/ch01.qmd
+      - content/aata__judson/ch02.qmd
+      - content/aata__judson/ch03.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+  pdf:
+    documentclass: scrreprt
+
+
+

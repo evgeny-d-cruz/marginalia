@@ -1,0 +1,41 @@
+# Chapter 2: The Integers {.unnumbered}
+
+## 2.4 Exercises
+
+29. Prove that there are an infinite number of primes of the form $6n+5$.
+
+::: {.proof}
+Suppose otherwise. Let all of these primes be $5 = p_1 <  \dots < p_k$.
+Now consider the prime factors of the integer
+$$
+    N = 6p_1 \dots p_k + 5.
+$$
+Since $N > 6(1^k) + 5 > 1$, it must admit a prime factorization
+
+Clearly $2$ and $3$ do not divide $N$ since $N \equiv 5 \pmod 6$.
+Thus the prime factors of $N$ are either $1$ or $5 \pmod 6$.
+
+Now $N$ must have a factor that is $5 \pmod 6$. If not, all of the factors of $N$ will be $1 \pmod 6$, which will make $N \equiv 1 \pmod 6$ also. This contradicts $N \equiv 6p_1 \dots p_k + 5 \equiv 5 \pmod 6$.
+
+However, none of the $p_i$ divide $N$ as $N \equiv 5 \pmod {p_i}$ for all $i$.
+As such, our list of primes that are $5 \pmod 6$ is incomplete, meaning there must be infinitely many such primes.
+:::
+
+30. Prove that there are an infinite number of primes of the form $4n-1$.
+
+::: {.proof}
+Suppose otherwise. Let all of these primes be $3 = p_1 <  \dots < p_k$.
+Now consider the prime factors of the integer
+$$
+    N = 4p_1 \dots p_k - 1.
+$$
+Since $N > 4(1^k) - 1 > 1$, it must admit a prime factorization
+
+Clearly $2$ does not divide $N$ since it is odd.
+Thus the prime factors of $N$ are either $1$ or $-1 \pmod 4$.
+
+Now $N$ must have a factor that is $-1 \pmod 4$. If not, all of the factors of $N$ will be $1 \pmod 4$, which will make $N \equiv 1 \pmod 4$ also. This contradicts $N \equiv 4p_1 \dots p_k - 1 \equiv -1 \pmod 4$.
+
+However, none of the $p_i$ divide $N$ as $N \equiv -1 \pmod {p_i}$ for all $i$.
+As such, our list of primes that are $-1 \pmod 4$ is incomplete, meaning there must be infinitely many such primes.
+:::

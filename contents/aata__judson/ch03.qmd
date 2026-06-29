@@ -1,0 +1,28 @@
+# Chapter 3: Groups {.unnumbered}
+
+54. Let $H$ be a subgroup of $G$. If $g \in G$, show that $gHg^{-1} = \{ ghg^{-1} : h \in H \}$ is also a subgroup of $G$.
+
+    ::: {.callout-note}
+    This is equivalent to saying:
+
+    ::: {#thm-aata-inn-sends-subgrp-to-subgrp}
+    An inner automorphism of a group sends subgroups to subgroups.
+    :::
+
+    :::
+
+    ::: {.proof}
+    We use the Subgroup Criterion.
+    
+    Clearly $g H g^{-1}$ is nonempty since it must contain $e_G$. Now let $h'_1$, $h'_2 \in gHg^{-1}$. Then there exist $h_1$, $h_2 \in H$ such that $h'_1 = g h_1 g^{-1}$ and $h'_2 = g h_2 g^{-1}$. This means
+    \begin{align*}
+        h'_1 (h'_2)^{-1}
+        &= g h_1 g^{-1} (g h_2 g^{-1})^{-1} \\
+        &= g h_1 g^{-1} (g h_2^{-1} g^{-1}) \\
+        &= g h_1 h_2^{-1} g^{-1} \\
+        &\in gHg^{-1},
+    \end{align*}
+    since $h_1 h_2^{-1} \in H$.
+
+    Hence, if $H \leq G$ and $g \in G$, then $gHg^{-1} \leq G$.
+    :::
