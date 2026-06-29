@@ -10,9 +10,9 @@ book:
     - index.qmd
     - part: contents/aata__judson/index.qmd
       chapters:
-      - content/aata__judson/ch01.qmd
-      - content/aata__judson/ch02.qmd
-      - content/aata__judson/ch03.qmd
+      - contents/aata__judson/ch01.qmd
+      - contents/aata__judson/ch02.qmd
+      - contents/aata__judson/ch03.qmd
     - references.qmd
 
 bibliography: references.bib
